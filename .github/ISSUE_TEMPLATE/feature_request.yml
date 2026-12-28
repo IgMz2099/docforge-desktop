@@ -1,0 +1,22 @@
+name: Sugerir melhoria / Feature request
+description: Proponha uma melhoria para o projeto.
+title: '[Feature] '
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou necessidade / Problem or need
+      description: O que você tenta fazer e por que o fluxo atual não atende?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta / Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas e impacto / Alternatives and impact
+      description: Considere simplicidade, compatibilidade, privacidade e dependências.

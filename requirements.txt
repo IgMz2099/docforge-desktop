@@ -1,0 +1,2 @@
+pymupdf>=1.28,<2.0
+markitdown>=0.1.6,<0.2

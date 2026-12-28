@@ -1,0 +1,39 @@
+name: Relatar um erro / Bug report
+description: Relate uma falha reproduzível sem dados privados.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: 'Não anexe PDFs particulares, informações identificáveis, chaves ou logs não anonimizados. Para vulnerabilidades, utilize SECURITY.md.'
+  - type: input
+    id: version
+    attributes:
+      label: Versão ou commit / Version or commit
+      placeholder: 2.0.0-alpha.1
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente / Environment
+      description: Windows, versão do Python, motor e versão, OCR/idioma, RAM/GPU se relevante.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Como reproduzir / Steps to reproduce
+      description: Use dados sintéticos ou material autorizado.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado e observado / Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log anonimizado / Redacted log
+      render: text
