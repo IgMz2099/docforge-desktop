@@ -74,13 +74,10 @@ def make_converter(engine, options):
             return md, ['Docling retornou sucesso parcial'] if status != 'success' else [], len(doc.pages)
         return convert
     if engine == 'mineru':
-        exe = Path(sys.executable).with_name('mineru-kit.exe' if os.name == 'nt' else 'mineru-kit')
-        if not exe.is_file():
-            raise RuntimeError('mineru-kit não encontrado. Reinstale MinerU 4.x.')
         def convert(source, folder):
             archive = folder/'pacote.zip'
             env = {**os.environ, 'MINERU_TELEMETRY_DISABLED': '1'}
-            subprocess.run([str(exe), 'parse', str(source), '-o', str(archive), '--format', 'zip', '--tier', 'standard'], check=True, env=env)
+            subprocess.run([sys.executable, '-m', 'mineru.kit.main', 'parse', str(source), '-o', str(archive), '--format', 'zip', '--tier', 'standard'], check=True, env=env)
             zips = [archive] if archive.is_file() else list(folder.rglob('*.zip'))
             if len(zips) != 1:
                 raise RuntimeError('MinerU não produziu um ZIP de resultado identificável')
